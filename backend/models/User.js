@@ -4,7 +4,7 @@ const userSchema = new mongoose.Schema({
   name: {
     type: String,
     required: true,
-    unique: true
+    trim: true
   },
   email: {
     type: String,
@@ -17,9 +17,9 @@ const userSchema = new mongoose.Schema({
   },
   role: { 
     type: String, 
-    enum: ['user', 'educator','admin'], 
-    default: 'user' 
-}
+    enum: ['student', 'educator','admin'], 
+    default: 'student' 
+} 
 });
 
 const User = mongoose.model('User', userSchema);
