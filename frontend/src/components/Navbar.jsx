@@ -17,7 +17,7 @@ function Navbar() {
 
   return (
     <nav style={{ display: 'flex', gap: 16, padding: 16, borderBottom: '1px solid #ccc', alignItems: 'center' }}>
-      <Link to="/">Fahemny</Link>
+      <Link to="/">Home</Link>
       <Link to="/browse">Browse</Link>
       <div style={{ marginLeft: 'auto', display: 'flex', gap: 16, alignItems: 'center' }}>
         {user ? (
@@ -39,4 +39,4 @@ function Navbar() {
 }
 // link to browse dih works like a normal link bas it switches el pages without making the whole website reload 
 // fa it makes el website asra3 It comes from react-router-dom, one of the toolsinstalled.
-export default Navbar;
+export default Navbar
