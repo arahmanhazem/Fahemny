@@ -1,13 +1,39 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 //el file dah react component a reusable page you write it once w it appears f kol page 
 
 function Navbar() {
+  const navigate = useNavigate();
+  useLocation(); // makes the menu refresh whenever the page changes
+
+  const user = JSON.parse(localStorage.getItem('user'));
+  //reads el user data el saved in browser men el local storage
+  //if no one logged in its empty
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    navigate('/login');
+  };
+
   return (
-    <nav style={{ display: 'flex', gap: 16, padding: 16, borderBottom: '1px solid #ccc' }}>
+    <nav style={{ display: 'flex', gap: 16, padding: 16, borderBottom: '1px solid #ccc', alignItems: 'center' }}>
       <Link to="/">Fahemny</Link>
       <Link to="/browse">Browse</Link>
-      <Link to="/login">Login</Link>
-      <Link to="/register">Register</Link>
+      <div style={{ marginLeft: 'auto', display: 'flex', gap: 16, alignItems: 'center' }}>
+        {user ? (
+          <>
+            <span>Hi, {user.name}</span>
+            <button onClick={handleLogout}>Logout</button>
+          </>
+          //law logged in show the name and Logout w if not show Login and Register
+          //handle logout bet delete el user token men el browser
+        ) : (
+          <>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
+          </>
+        )}
+      </div>
     </nav>
   );
 }

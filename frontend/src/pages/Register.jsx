@@ -44,7 +44,7 @@ function Register() {
   //finally runs keda keda fa el button always goes back to normal
 
   return (
-    <div style={{ maxWidth: 400 }}>
+    <div style={{ maxWidth: 400, margin: '40px auto', textAlign: 'center' }}>
       <h1>Register</h1>
       {error && <p style={{ color: 'red' }}>{error}</p>}
 
