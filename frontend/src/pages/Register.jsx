@@ -13,6 +13,14 @@ function Register() {
   //error dih bethold ay error message , its empty law mafeesh error
   //loading is only true lama el request is being sent
 
+  //  4 password rules 
+  const rules = [
+    { label: '8+ characters', ok: form.password.length >= 8 },
+    { label: 'A capital letter', ok: /[A-Z]/.test(form.password) },
+    { label: 'A number', ok: /\d/.test(form.password) },
+    { label: 'A symbol (!@#$...)', ok: /[^A-Za-z0-9]/.test(form.password) },
+  ];
+
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -22,8 +30,8 @@ function Register() {
     e.preventDefault();
     setError('');
 
-    if (form.password.length < 8) {
-      setError('Password must be at least 8 characters');
+    if (!rules.every((r) => r.ok)) {
+      setError("Your password doesn't meet all the requirements");
       return;
     }
 
@@ -32,6 +40,7 @@ function Register() {
     try {
       const res = await api.post('/auth/register', form);
       localStorage.setItem('token', res.data.token);
+      localStorage.setItem('user', JSON.stringify(res.data.user));
       navigate('/');
     } catch (err) {
       setError(err.response?.data?.message || 'Could not reach the server');
@@ -44,14 +53,22 @@ function Register() {
   //finally runs keda keda fa el button always goes back to normal
 
   return (
-    <div style={{ maxWidth: 400, margin: '40px auto', textAlign: 'center' }}>
+    <div className="box">
       <h1>Register</h1>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && <p className="error">{error}</p>}
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <input name="name" placeholder="Full name" value={form.name} onChange={handleChange} required />
         <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} required />
-        <input name="password" type="password" placeholder="Password (min 8 characters)" value={form.password} onChange={handleChange} required />
+        <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} required />
+
+        <ul className="pw-rules">
+          {rules.map((r) => (
+            <li key={r.label} className={r.ok ? 'ok' : ''}>
+              {r.ok ? '✓' : '○'} {r.label}
+            </li>
+          ))}
+        </ul>
 
         <select name="role" value={form.role} onChange={handleChange}>
           <option value="student">Student</option>

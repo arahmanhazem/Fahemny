@@ -22,10 +22,11 @@ function Navbar() {
       <div style={{ marginLeft: 'auto', display: 'flex', gap: 16, alignItems: 'center' }}>
         {user ? (
           <>
-            <Link to="/profile">Profile</Link><span>Hi, {user.name}</span>
+            <Link to="/profile">Profile</Link><span className="avatar" title={user.name}>{user.name.charAt(0).toUpperCase()}</span>
             <button onClick={handleLogout}>Logout</button>
           </>
-          //law logged in show the name and Logout w if not show Login and Register
+          //law logged in show the user initial and Logout w if not show Login and Register
+          // charAt(0) dih el betgeblena el initial w title betbayen el full name lama we hover over el initial
           //handle logout bet delete el user token men el browser
         ) : (
           <>

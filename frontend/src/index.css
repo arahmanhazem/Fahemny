@@ -1,7 +1,7 @@
 :root {
   --text: #6b6375;
   --text-h: #08060d;
-  --bg: #fff;
+  --bg:  #faf8f5;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
@@ -11,8 +11,8 @@
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: 'Google Sans', sans-serif;
+  --heading: 'Google Sans', sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -89,3 +89,134 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+
+/* ===== Fahemny theme ===== */
+nav a {
+  color: #1e1b4b;
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover {
+  color: #ca8a04;
+}
+nav button {
+  padding: 8px 16px;
+}
+
+a {
+  color: #1e1b4b;
+}
+
+input,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e1b4b;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #1e1b4b;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.4);
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background: #1e1b4b;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover {
+  background: #312e81;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+.box {
+  max-width: 420px;
+  margin: 48px auto;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e5e4e7;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.box h1 {
+  font-size: 34px;
+  margin: 0 0 20px;
+  color: #1e1b4b;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 500;
+}
+.box p {
+  margin-top: 12px;
+}
+
+.error {
+  color: #dc2626;
+  background: #fef2f2;
+  padding: 10px;
+  border-radius: 8px;
+}
+/* password checklist */
+.pw-rules {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font-size: 14px;
+  color: #9ca3af;
+}
+.pw-rules li.ok {
+  color: #16a34a;
+}
+
+/* initials circle in the navbar */
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1e1b4b;
+  color:  #facc15;
+  font-weight: 700;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+/* hover lift */
+.box,
+button,
+.home-button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px -10px rgba(30, 27, 75, 0.25);
+}
+button:hover,
+.home-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -6px rgba(30, 27, 75, 0.4);
+}
+
+/*Basically the idea of this whole file is eno the styles here apply to every input
+ button and link on the site automatically. That's why we didn't have to touch each one. 
+className="box" puts any page inside the white card. 
+To style ay page the same way, you just give it className="box"*/

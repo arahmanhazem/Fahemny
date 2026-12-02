@@ -45,9 +45,9 @@ function Login() {
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: '40px auto', textAlign: 'center' }}>
+    <div className="box">
       <h1>Login</h1>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && <p className="error">{error}</p>}
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} required />
