@@ -22,7 +22,7 @@ function Navbar() {
       <div style={{ marginLeft: 'auto', display: 'flex', gap: 16, alignItems: 'center' }}>
         {user ? (
           <>
-            <span>Hi, {user.name}</span>
+            <Link to="/profile">Profile</Link><span>Hi, {user.name}</span>
             <button onClick={handleLogout}>Logout</button>
           </>
           //law logged in show the name and Logout w if not show Login and Register
