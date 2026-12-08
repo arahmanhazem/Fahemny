@@ -6,7 +6,9 @@ const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const connectDB = require('./config/db');
-const authMiddleware = require('./middleware/authMiddleware');
+const categoryRoutes = require('./routes/categoryRoutes');
+const courseRoutes = require('./routes/courseRoutes');
+
 const app = express();
 
 app.use(cors());
@@ -17,6 +19,9 @@ app.use('/api/auth', authRoutes);
 app.get('/api/hello', (req, res) => {
     res.json({ message: 'Hello from the backend!' });
 });
+app.use('/api/categories', categoryRoutes);
+app.use('/api/courses', courseRoutes);
+
 
 
 
