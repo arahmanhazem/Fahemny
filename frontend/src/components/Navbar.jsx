@@ -19,6 +19,10 @@ function Navbar() {
     <nav style={{ display: 'flex', gap: 16, padding: 16, borderBottom: '1px solid #ccc', alignItems: 'center' }}>
       <Link to="/">Home</Link>
       <Link to="/browse">Browse</Link>
+      <Link to="/categories">Categories</Link>
+      {(user?.role === 'educator' || user?.role === 'admin') && (
+  <Link to="/my-courses">{user.role === 'admin' ? 'Manage courses' : 'My courses'}</Link>
+)}
       <div style={{ marginLeft: 'auto', display: 'flex', gap: 16, alignItems: 'center' }}>
         {user ? (
           <>
