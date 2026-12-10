@@ -40,3 +40,24 @@ function App() {
 }
 
 export default App;
+
+
+//ProtectedRoute guards it: not logged in → Login, student → Not allowed
+
+//leh kol el routes f app.jsx?
+
+//aashan App.jsx dah el main component the one main.jsx puts on the screen first w every other page just lives inside it
+
+//Keeping all routes in one place makes it the map of your whole website one file tells you every address and which page it shows
+
+//jsx
+//<Route path="/browse" element={<Browse />} />
+//<Route path="/courses/:id" element={<CourseDetails />} />
+
+
+
+//You can see every page at a glance. Want to know what /my-courses shows? Look in App.jsx.
+//Shared layout: the <Navbar /> sits above <Routes>, so it appears on every page, and only the part inside <Routes> changes.
+//Protection in one place: you can see which pages are wrapped in ProtectedRoute and which roles are allowed.
+
+//When the address changes, <Routes> looks through the list and shows only the one page that matches.

@@ -6,8 +6,12 @@ import CategoryTree from '../components/CategoryTree';
 import { buildTree, flattenTree, getDescendantIds } from '../utils/categoryTree';
 import { getUser } from '../utils/helpers';
 
-const TYPES = ['System', 'University', 'Faculty', 'Major', 'Year', 'Grade'];
+const TYPES = ['System', 'University', 'Faculty', 'Major', 'Year', 'Grade']; //constants outside the component 
 const emptyForm = { name: '', type: 'System', parentCategory: '' };
+
+//TYPES matches the enum in the backend's EducationalCategory model exactly
+//  because the backend rejects anything else. emptyForm is the blank form, reused for resetting.
+//el enum is a list of fixed accepted values the filed can only be one of them and nth else is accepted
 
 function Categories() {
   const user = getUser();
@@ -18,12 +22,14 @@ function Categories() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(''); //the green success message masalan engineering added
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
 
   const fetchData = () => Promise.all([getCategories(), getCourses()]);
+  //it loads categories and courses w courses are needed to count how many are in each category
+//reload runs after every add, edit or delete, so the tree shows what's really in the database.
 
   useEffect(() => {
     fetchData()
@@ -42,12 +48,14 @@ function Categories() {
   };
 
   const tree = useMemo(() => buildTree(categories), [categories]);
+  //useMemo remembers a calculated result and only recalculates lama el input beyetghayar
+  //  mengherha the tree would be rebuilt on every keystroke in the form
 
   const courseCounts = useMemo(() => {
     const counts = {};
     courses.forEach((c) => {
       const id = c.educationalCategory?._id;
-      if (id) counts[id] = (counts[id] || 0) + 1;
+      if (id) counts[id] = (counts[id] || 0) + 1; //this counts el courses per category
     });
     return counts;
   }, [courses]);
@@ -56,12 +64,13 @@ function Categories() {
     const blocked = editingId ? getDescendantIds(categories, editingId) : new Set();
     return flattenTree(tree).filter(({ node }) => !blocked.has(node._id));
   }, [tree, categories, editingId]);
-
+//these are the parent dropdown options 
+// it removes the category itself law its edited and its children, because moving "GUC" under "Engineering" (its own child) would create a loop
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const startEdit = (node) => {
+  const startEdit = (node) => { //editing/cancelling edit
     setEditingId(node._id);
     setForm({ name: node.name, type: node.type, parentCategory: node.parentCategory || '' });
     setMessage('');
@@ -88,7 +97,10 @@ function Categories() {
       type: form.type,
       parentCategory: form.parentCategory || null,
     };
-
+//or null,None (top level) has an empty value but the backend expects null for "no parent". Sending '' would cause an error.
+//depending on editingId, it calls PUT (update) or POST (create).
+//then it resets the form and reloads.
+//Errors show the backend's message, e.g. 409 "This category already exists under this parent."
     setSaving(true);
     try {
       if (editingId) {
@@ -111,11 +123,13 @@ function Categories() {
     setError('');
     setMessage('');
 
-    if (courseCounts[node._id]) {
+    if (courseCounts[node._id]) { //1st method pf protection en u cant delete a category that has courses aashan keda they will point to nothing
+      //when that category is removed
       setError(`"${node.name}" still has ${courseCounts[node._id]} course(s). Move or delete them first.`);
       return;
     }
-    if (!window.confirm(`Delete the category "${node.name}"?`)) return;
+    if (!window.confirm(`Delete the category "${node.name}"?`)) return;//dih 2nd method of protection gaya men el backend en 
+    //it blocks deleting a category that has subcategories
 
     try {
       await deleteCategory(node._id);

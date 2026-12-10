@@ -1,9 +1,14 @@
+import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import CategoryMenu from './CategoryMenu';
 //el file dah react component a reusable page you write it once w it appears f kol page 
 
 function Navbar() {
   const navigate = useNavigate();
   useLocation(); // makes the menu refresh whenever the page changes
+  const [menuOpen, setMenuOpen] = useState(false); //el navbar remembers whether the menu is open wala la ||| opens it w passes onclose 
+ // down so the menu can close itself
+
 
   const user = JSON.parse(localStorage.getItem('user'));
   //reads el user data el saved in browser men el local storage
@@ -17,12 +22,15 @@ function Navbar() {
 
   return (
     <nav style={{ display: 'flex', gap: 16, padding: 16, borderBottom: '1px solid #ccc', alignItems: 'center' }}>
+      <button type="button" className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="Open categories">☰</button>
+      <CategoryMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+
       <Link to="/">Home</Link>
       <Link to="/browse">Browse</Link>
-      <Link to="/categories">Categories</Link>
+      {user?.role === 'admin' && <Link to="/categories">Manage categories</Link>}
       {(user?.role === 'educator' || user?.role === 'admin') && (
-  <Link to="/my-courses">{user.role === 'admin' ? 'Manage courses' : 'My courses'}</Link>
-)}
+        <Link to="/my-courses">{user.role === 'admin' ? 'Manage courses' : 'My courses'}</Link>
+      )}
       <div style={{ marginLeft: 'auto', display: 'flex', gap: 16, alignItems: 'center' }}>
         {user ? (
           <>

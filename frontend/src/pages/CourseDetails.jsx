@@ -3,6 +3,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { getCourse, deleteCourse } from '../api/courses';
 import { getUser, canManageCourse } from '../utils/helpers';
 
+//useNavigate lets the code move the user to another page aalatol yaany masalan after deleting back to browsing
+//deleteCourse heya el api function el bet call DELETE /api/courses/deleteCourse/:id
+
 function CourseDetails() {
   const { id } = useParams(); //this reads el course id men el address (/courses/:id)
   const navigate = useNavigate(); // to send the user back to browse after deleting
@@ -21,13 +24,13 @@ function CourseDetails() {
   }, [id]); // when u go from one course to a new one it makes the new one imm reload
 
   const handleDelete = async () => {
-    // asks "are you sure?" first, if they click Cancel nothing happens
+    // asks are you sure  first, if they click Cancel nothing happens
     if (!window.confirm(`Delete "${course.title}"? This can't be undone.`)) return;
     setDeleting(true);
     setError('');
     try {
       await deleteCourse(id); // DELETE /courses/deleteCourse/:id
-      navigate('/browse');
+      navigate('/browse'); //aashan el course khalas doesnt exist anynmore
     } catch (err) {
       setError(err.response?.data?.message || 'Could not reach the server');
       setDeleting(false);
@@ -75,7 +78,7 @@ function CourseDetails() {
 
         {error && <p className="error">{error}</p>}
 
-        {canManageCourse(user, course) && (
+        {canManageCourse(user, course) && ( //this button only shows if ur an admin or the educator who owns el course
           <div className="btn-row actions">
             <Link to={`/courses/${id}/edit`} className="button-link">Edit course</Link>
             <button type="button" className="btn-danger" onClick={handleDelete} disabled={deleting}>
