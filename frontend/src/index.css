@@ -185,7 +185,6 @@ button:disabled {
   color: #16a34a;
 }
 
-/* initials circle in the navbar */
 .avatar {
   width: 44px;
   height: 44px;
@@ -197,8 +196,19 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: default;
+  cursor: pointer;
 }
+
+/* the circle is a link now, so keep its letter yellow and add a hover ring */
+nav a.avatar,
+nav a.avatar:hover {
+  color: #facc15;
+  text-decoration: none;
+}
+nav a.avatar:hover {
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45);
+}
+
 
 /* hover lift */
 .box,
@@ -626,4 +636,70 @@ textarea {
   align-items: center;
   gap: 10px;
   margin-bottom: 12px;
+}
+
+/* enroll button area on the course details page */
+.enroll-box {
+  margin-top: 20px;
+}
+
+/* status word in the enrollments table, e.g. "active" */
+.status {
+  text-transform: capitalize;
+}
+
+/* reviews */
+.reviews-panel {
+  margin-top: 20px;
+}
+.reviews-panel h2 {
+  margin-top: 0;
+}
+.stars {
+  color: #ca8a04;
+  letter-spacing: 2px;
+}
+.average {
+  font-size: 15px;
+  font-weight: 400;
+  margin-left: 8px;
+}
+.review-form {
+  margin: 12px 0 20px;
+}
+.star-input {
+  display: flex;
+  gap: 4px;
+}
+.star-btn,
+.star-btn:hover {
+  background: none;
+  padding: 0 2px;
+  font-size: 30px;
+  line-height: 1;
+  color: #d4d4d8;
+  transform: none;
+  box-shadow: none;
+}
+.star-btn.on {
+  color: #facc15;
+}
+.review-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.review-item {
+  padding: 14px 0;
+  border-top: 1px solid #e5e4e7;
+}
+.review-head,
+.review-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.review-item p {
+  margin: 6px 0;
 }

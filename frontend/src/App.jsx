@@ -11,6 +11,7 @@ import CourseEditor from './pages/CourseEditor';
 import ProtectedRoute from './components/ProtectedRoute';
 import MyCourses from './pages/MyCourses';
 import Categories from './pages/Categories';
+import MyEnrollments from './pages/MyEnrollments';
 
 //el file dah decides eh beyban aala el screen w aala anhy address
 //dah bey decide which page now shows
@@ -31,6 +32,7 @@ function App() {
           <Route path="/courses/:id" element={<CourseDetails />} />
           <Route path="/courses/:id/edit" element={<ProtectedRoute roles={['educator', 'admin']}><CourseEditor /></ProtectedRoute>} />
           <Route path="/my-courses" element={<ProtectedRoute roles={['educator', 'admin']}><MyCourses /></ProtectedRoute>} />
+          <Route path="/my-enrollments" element={<ProtectedRoute roles={['student']}><MyEnrollments /></ProtectedRoute>} />
           <Route path="/categories" element={<Categories />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

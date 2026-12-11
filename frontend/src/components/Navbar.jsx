@@ -31,10 +31,11 @@ function Navbar() {
       {(user?.role === 'educator' || user?.role === 'admin') && (
         <Link to="/my-courses">{user.role === 'admin' ? 'Manage courses' : 'My courses'}</Link>
       )}
+      {user?.role === 'student' && <Link to="/my-enrollments">My enrollments</Link>}
       <div style={{ marginLeft: 'auto', display: 'flex', gap: 16, alignItems: 'center' }}>
         {user ? (
           <>
-            <Link to="/profile">Profile</Link><span className="avatar" title={user.name}>{user.name.charAt(0).toUpperCase()}</span>
+            <Link to="/profile" className="avatar" title={user.name}>{user.name.charAt(0).toUpperCase()}</Link>
             <button onClick={handleLogout}>Logout</button>
           </>
           //law logged in show the user initial and Logout w if not show Login and Register
