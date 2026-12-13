@@ -10,6 +10,7 @@ const categoryRoutes = require('./routes/categoryRoutes');
 const courseRoutes = require('./routes/courseRoutes');
 const enrollmentRoutes = require('./routes/enrollmentRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
+const liveSessionRoutes = require('./routes/liveSessionRoutes');
 const app = express();
 
 app.use(cors());
@@ -21,6 +22,7 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api/enrollments', enrollmentRoutes);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/sessions', liveSessionRoutes);
 
 
 
