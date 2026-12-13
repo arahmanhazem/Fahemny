@@ -4,6 +4,7 @@ import { getCourse, deleteCourse } from '../api/courses';
 import { createEnrollment, getMyEnrollments } from '../api/enrollments';
 import { getUser, canManageCourse } from '../utils/helpers';
 import ReviewSection from '../components/ReviewSection';
+import LiveSessions from '../components/LiveSessions'; // the live sessions box
 
 //useNavigate lets the code move the user to another page aalatol yaany masalan after deleting back to browsing
 //deleteCourse heya el api function el bet call DELETE /api/courses/deleteCourse/:id
@@ -76,6 +77,8 @@ function CourseDetails() {
     );
   }
 
+  const canManage = canManageCourse(user, course); // the course's educator or an admin
+
   return (
     <div className="page narrow">
       <p><Link to="/browse">← Back to courses</Link></p>
@@ -125,7 +128,7 @@ function CourseDetails() {
 
         {error && <p className="error">{error}</p>}
 
-        {canManageCourse(user, course) && ( //this button only shows if ur an admin or the educator who owns el course
+        {canManage && ( //this button only shows if ur an admin or the educator who owns el course
           <div className="btn-row actions">
             <Link to={`/courses/${id}/edit`} className="button-link">Edit course</Link>
             <button type="button" className="btn-danger" onClick={handleDelete} disabled={deleting}>
@@ -134,6 +137,13 @@ function CourseDetails() {
           </div>
         )}
       </div>
+
+      {/* live sessions: the course's educator/admin can schedule and delete, students see them */}
+      {(canManage || isStudent) && (
+        <div className="panel sessions-panel">
+          <LiveSessions courseId={id} canManage={canManage} isEnrolled={Boolean(enrollment)} />
+        </div>
+      )}
 
       {/* reviews get their own white box under the course */}
       <div className="panel reviews-panel">

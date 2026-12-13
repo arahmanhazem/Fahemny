@@ -1,4 +1,4 @@
-const LiveSession = require('../models/LiveSession');
+const LiveSession = require('../models/LiveSessions');
 const Course = require('../models/Course');
 const Enrollment = require('../models/Enrollment');
 

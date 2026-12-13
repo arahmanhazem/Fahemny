@@ -703,3 +703,206 @@ textarea {
 .review-item p {
   margin: 6px 0;
 }
+
+/* ===== Live sessions ===== */
+.sessions-panel {
+  margin-top: 20px;
+}
+.sessions-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  color: #1e1b4b;
+}
+
+/* small spaced-out uppercase labels: "NEW SESSION", "UPCOMING · 2" */
+.session-label {
+  margin: 22px 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b6375;
+}
+
+/* schedule form */
+.session-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #faf8f5;
+  border: 1px solid #e5e4e7;
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 12px;
+}
+.session-form .session-label {
+  margin: 0;
+}
+.session-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.session-form-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b6375;
+}
+.session-form button[type='submit'] {
+  align-self: flex-end;
+  padding: 10px 26px;
+}
+
+/* one session */
+.session-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  background: #fff;
+  border: 1px solid #e5e4e7;
+  border-radius: 14px;
+  transition: border-color 0.2s ease;
+}
+.session-card:hover {
+  border-color: #c7c4d6;
+}
+.session-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+  padding-right: 18px;
+  border-right: 1px solid #e5e4e7;
+}
+.session-month {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ca8a04;
+}
+.session-day {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #1e1b4b;
+}
+.session-info {
+  flex: 1;
+  min-width: 0;
+}
+.session-info h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e1b4b;
+}
+.session-meta {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  color: #6b6375;
+}
+
+/* right side: status, Join, Remove */
+.session-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.session-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #6b6375;
+  white-space: nowrap;
+}
+.session-status.live {
+  color: #1e1b4b;
+  font-weight: 600;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ca8a04;
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* outlined Join button */
+.join-btn,
+.join-btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+.join-btn {
+  display: inline-block;
+  padding: 7px 20px;
+  border-radius: 999px;
+  border: 1px solid #1e1b4b;
+  background: transparent;
+  color: #1e1b4b;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.join-btn:hover {
+  background: #1e1b4b;
+  color: #fff;
+}
+.join-btn:disabled,
+.join-btn:disabled:hover {
+  background: transparent;
+  border-color: #e5e4e7;
+  color: #b4b2bc;
+  opacity: 1;
+}
+.session-remove,
+.session-remove:hover {
+  font-size: 13px;
+  color: #6b6375;
+}
+.session-remove:hover {
+  color: #dc2626;
+}
+
+/* past sessions: quieter */
+.session-card.past {
+  opacity: 0.55;
+}
+
+/* empty or locked message */
+.session-empty {
+  padding: 18px;
+  border-radius: 14px;
+  background: #faf8f5;
+  color: #6b6375;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .session-card {
+    flex-wrap: wrap;
+  }
+  .session-side {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .session-form-row {
+    grid-template-columns: 1fr;
+  }
+}
