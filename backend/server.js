@@ -13,7 +13,7 @@ const reviewRoutes = require('./routes/reviewRoutes');
 const liveSessionRoutes = require('./routes/liveSessionRoutes');
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: [process.env.FRONTEND_URL, 'http://localhost:5173'] }));
 app.use(express.json());
 
 app.use('/api/users', userRoutes);
@@ -30,7 +30,7 @@ app.use('/api/sessions', liveSessionRoutes);
 const startServer = async () => {
     await connectDB();
 
-    app.listen(process.env.PORT || 5000, () => {
+    app.listen(process.env.PORT || 5000, '0.0.0.0', () => {
         console.log(`Backend running on port ${process.env.PORT || 5000}`);
     });
 };
